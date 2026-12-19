@@ -1,0 +1,23 @@
+//Генерация исключения внутри метода genException() класса ExcMeth, а перехват происходит в методе main() класса class Main
+class ExcMeth {
+    static void genException() {
+        int[] nums = new int[4];
+        System.out.println("Перед генерацией исключения");
+        nums[2] = 10;
+        System.out.println("Не отображается при возникновении исключения");
+    }
+}
+public class pr004 {
+    public static void main(String[] args) {
+        try {
+            ExcMeth.genException();
+            System.out.println("Не отображается при возникновении исключения");
+        }
+        catch (ArrayIndexOutOfBoundsException exc) {
+            //Перехват исключения
+            System.out.println("Индекс за пределами границ массива");
+
+        }
+        System.out.println("Выполняется после оператора catch");
+    }
+}
